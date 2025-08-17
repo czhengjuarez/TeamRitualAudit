@@ -1,0 +1,10 @@
+name = "team-ritual-audit"
+main = "src/worker.js"
+compatibility_date = "2024-01-15"
+
+[assets]
+directory = "./dist"
+
+[[r2_buckets]]
+binding = "USER_DATA"
+bucket_name = "team-ritual-audit-data"
