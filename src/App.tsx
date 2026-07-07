@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { Users, Target, TrendingUp, Calendar, CheckCircle, Clock, AlertCircle, BarChart3, Save, Lock, Edit2, Trash2, Download, FileText } from 'lucide-react'
+import { Users, Target, TrendingUp, Calendar, CheckCircle, Clock, AlertCircle, BarChart3, Save, Lock, Edit2, Trash2, Download, FileText, Lightbulb } from 'lucide-react'
 import { buttonClass, badgeClass, cardClass } from '@ops-forward/keel'
 import AuditForm, { type AuditFormData } from './components/AuditForm'
 import { GoogleAuth } from './components/GoogleAuth'
@@ -495,9 +495,9 @@ function App() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-950">
+    <div className="min-h-screen bg-gray-50 dark:bg-[var(--of-bg-base)]">
       {/* Header */}
-      <div className="bg-white dark:bg-gray-900 shadow-sm border-b border-gray-200 dark:border-gray-800 w-full">
+      <div className="bg-white dark:bg-[var(--of-bg-elevated)] shadow-sm border-b border-gray-200 dark:border-[var(--of-border-line)] w-full">
         <div className="px-6 py-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
@@ -934,36 +934,37 @@ function App() {
           <div className="px-6 py-4 border-b border-gray-200 dark:border-gray-800">
             <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-50">Team Ritual Health Scores</h2>
             <p className="text-sm text-gray-500 dark:text-gray-400">Monitor process effectiveness across design teams</p>
-            <p className="text-xs text-gray-500 dark:text-gray-400 mt-2">
-              💡 To track a team's trend quarter over quarter, click <strong>Edit</strong> on that same team again next quarter — it fills in the new quarter's column without erasing earlier ones.
+            <p className="flex items-start gap-1.5 text-xs text-gray-500 dark:text-gray-400 mt-2">
+              <Lightbulb className="w-3.5 h-3.5 mt-0.5 flex-shrink-0 text-[var(--of-fg-brand)]" />
+              To track a team's trend quarter over quarter, click <strong>Edit</strong> on that same team again next quarter — it fills in the new quarter's column without erasing earlier ones.
             </p>
           </div>
           <div className="overflow-x-auto">
-            <table className="w-full border-collapse bg-white dark:bg-gray-900 rounded-lg overflow-hidden shadow-sm">
+            <table className="w-full border-collapse bg-white dark:bg-[var(--of-bg-elevated)] rounded-lg overflow-hidden shadow-sm">
               <thead>
                 <tr>
-                  <th rowSpan={2} className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider bg-gray-50 dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700">Team</th>
-                  <th colSpan={4} className="px-6 py-2 text-center text-xs font-medium text-gray-700 dark:text-gray-300 uppercase tracking-wider bg-gray-100 dark:bg-gray-800/70 border-b border-gray-300 dark:border-gray-700">Quarterly History</th>
-                  <th colSpan={5} className="px-6 py-2 text-center text-xs font-medium text-gray-700 dark:text-gray-300 uppercase tracking-wider bg-gray-100 dark:bg-gray-800/70 border-b border-gray-300 dark:border-gray-700">Current Score</th>
-                  <th rowSpan={2} className="px-6 py-3 text-center text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider bg-gray-50 dark:bg-gray-800 border-l border-gray-200 dark:border-gray-700">Last Edit</th>
-                  <th rowSpan={2} className="px-6 py-3 text-center text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider bg-gray-50 dark:bg-gray-800">Actions</th>
+                  <th rowSpan={2} className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider bg-gray-50 dark:bg-[var(--of-bg-recessed)] border-r border-gray-200 dark:border-[var(--of-border-line)]">Team</th>
+                  <th colSpan={4} className="px-6 py-2 text-center text-xs font-medium text-gray-700 dark:text-gray-300 uppercase tracking-wider bg-gray-100 dark:bg-[var(--of-bg-sunken)] border-b border-gray-300 dark:border-[var(--of-border-strong)]">Quarterly History</th>
+                  <th colSpan={5} className="px-6 py-2 text-center text-xs font-medium text-gray-700 dark:text-gray-300 uppercase tracking-wider bg-gray-100 dark:bg-[var(--of-bg-sunken)] border-b border-gray-300 dark:border-[var(--of-border-strong)]">Current Score</th>
+                  <th rowSpan={2} className="px-6 py-3 text-center text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider bg-gray-50 dark:bg-[var(--of-bg-recessed)] border-l border-gray-200 dark:border-[var(--of-border-line)]">Last Edit</th>
+                  <th rowSpan={2} className="px-6 py-3 text-center text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider bg-gray-50 dark:bg-[var(--of-bg-recessed)]">Actions</th>
                 </tr>
                 <tr>
-                  <th className="px-2 py-3 text-center text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider bg-gray-50 dark:bg-gray-800 w-16">Q1</th>
-                  <th className="px-2 py-3 text-center text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider bg-gray-50 dark:bg-gray-800 w-16">Q2</th>
-                  <th className="px-2 py-3 text-center text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider bg-gray-50 dark:bg-gray-800 w-16">Q3</th>
-                  <th className="px-2 py-3 text-center text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider bg-gray-50 dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 w-16">Q4</th>
-                  <th className="px-3 py-3 text-center text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider bg-gray-50 dark:bg-gray-800">Overall</th>
-                  <th className="px-3 py-3 text-center text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider bg-gray-50 dark:bg-gray-800">Weekly Rhythm</th>
-                  <th className="px-3 py-3 text-center text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider bg-gray-50 dark:bg-gray-800">Decision Making</th>
-                  <th className="px-3 py-3 text-center text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider bg-gray-50 dark:bg-gray-800">Handoff Quality</th>
-                  <th className="px-3 py-3 text-center text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider bg-gray-50 dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700">Adaptability</th>
+                  <th className="px-2 py-3 text-center text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider bg-gray-50 dark:bg-[var(--of-bg-recessed)] w-16">Q1</th>
+                  <th className="px-2 py-3 text-center text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider bg-gray-50 dark:bg-[var(--of-bg-recessed)] w-16">Q2</th>
+                  <th className="px-2 py-3 text-center text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider bg-gray-50 dark:bg-[var(--of-bg-recessed)] w-16">Q3</th>
+                  <th className="px-2 py-3 text-center text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider bg-gray-50 dark:bg-[var(--of-bg-recessed)] border-r border-gray-200 dark:border-[var(--of-border-line)] w-16">Q4</th>
+                  <th className="px-3 py-3 text-center text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider bg-gray-50 dark:bg-[var(--of-bg-recessed)]">Overall</th>
+                  <th className="px-3 py-3 text-center text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider bg-gray-50 dark:bg-[var(--of-bg-recessed)]">Weekly Rhythm</th>
+                  <th className="px-3 py-3 text-center text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider bg-gray-50 dark:bg-[var(--of-bg-recessed)]">Decision Making</th>
+                  <th className="px-3 py-3 text-center text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider bg-gray-50 dark:bg-[var(--of-bg-recessed)]">Handoff Quality</th>
+                  <th className="px-3 py-3 text-center text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider bg-gray-50 dark:bg-[var(--of-bg-recessed)] border-r border-gray-200 dark:border-[var(--of-border-line)]">Adaptability</th>
                 </tr>
               </thead>
               <tbody>
                 {teams.map((team) => (
-                  <tr key={team.id} className="hover:bg-gray-50 dark:hover:bg-gray-800/60">
-                    <td className="px-6 py-4 whitespace-nowrap text-sm font-semibold text-gray-900 dark:text-gray-50 text-left border-r border-gray-200 dark:border-gray-700">
+                  <tr key={team.id} className="hover:bg-gray-50 dark:hover:bg-[var(--of-bg-recessed)]">
+                    <td className="px-6 py-4 whitespace-nowrap text-sm font-semibold text-gray-900 dark:text-gray-50 text-left border-r border-gray-200 dark:border-[var(--of-border-line)]">
                       {team.name}
                     </td>
                     {/* Q1 Column */}
@@ -997,7 +998,7 @@ function App() {
                       )}
                     </td>
                     {/* Q4 Column */}
-                    <td className="px-2 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400 text-center border-r border-gray-200 dark:border-gray-700">
+                    <td className="px-2 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400 text-center border-r border-gray-200 dark:border-[var(--of-border-line)]">
                       {getQuarterlyScore(team, 4) ? (
                         <span className={getScoreColor(getQuarterlyScore(team, 4)!)}>
                           {getQuarterlyScore(team, 4)}
@@ -1038,7 +1039,7 @@ function App() {
                         </span>
                       </div>
                     </td>
-                    <td className="px-3 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400 border-r border-gray-200 dark:border-gray-700">
+                    <td className="px-3 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400 border-r border-gray-200 dark:border-[var(--of-border-line)]">
                       <div className="flex items-center justify-center">
                         {getScoreIcon(calculateAdaptabilityScore(team.data))}
                         <span className={getScoreColor(calculateAdaptabilityScore(team.data))}>
@@ -1046,7 +1047,7 @@ function App() {
                         </span>
                       </div>
                     </td>
-                    <td className="px-3 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400 text-center border-l border-gray-200 dark:border-gray-700">
+                    <td className="px-3 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400 text-center border-l border-gray-200 dark:border-[var(--of-border-line)]">
                       {team.lastEdit || team.lastAudit || 'Never'}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
