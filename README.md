@@ -15,6 +15,12 @@ A modern web application for monitoring and improving design team process health
 - **Export Options**: PDF and CSV export functionality
 - **Account Management**: Complete account deletion with data cleanup
 - **Cross-Device Sync**: Access your data from any device
+- **Quarterly Trend Tracking**: Re-audit the same team each quarter to build a Q1–Q4 trend line
+- **Light/Dark Theme**: Manual toggle in the header, persisted per-browser
+
+## Tracking a team quarter-to-quarter
+
+To see a team's trend over time, don't create a new team each quarter — click **Edit** on the *same* team and resubmit the audit. Each submission is saved as that quarter's snapshot (based on today's date), so earlier quarters stay visible in the Quarterly History columns instead of being overwritten.
 
 ## Tech Stack
 
@@ -22,7 +28,7 @@ A modern web application for monitoring and improving design team process health
 - **Backend**: Cloudflare Workers
 - **Storage**: Cloudflare R2 (JSON files)
 - **Authentication**: Google Identity Services
-- **Styling**: Tailwind CSS
+- **Design System**: [Keel](https://github.com/czhengjuarez/Keel) (`@ops-forward/keel`) + Tailwind CSS
 - **Icons**: Lucide React
 
 ## Architecture
@@ -69,7 +75,19 @@ wrangler deploy
 ```json
 {
   "userId": "google_user_id",
-  "teams": [...],
+  "teams": [
+    {
+      "id": "...",
+      "name": "Design Systems",
+      "lastAudit": "2025-01-15",
+      "lastEdit": "2026-07-06",
+      "data": { "teamName": "Design Systems", "...": "current/latest audit snapshot" },
+      "history": [
+        { "quarter": 1, "year": 2025, "date": "2025-01-15", "data": { "...": "Q1 2025 snapshot" } },
+        { "quarter": 3, "year": 2026, "date": "2026-07-06", "data": { "...": "Q3 2026 snapshot" } }
+      ]
+    }
+  ],
   "customWeights": {
     "weeklyRhythm": 25,
     "decisionMaking": 30,
