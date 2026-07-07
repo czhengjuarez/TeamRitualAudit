@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { ChevronDown } from 'lucide-react';
+import { cardClass } from '@ops-forward/keel';
 import { GOOGLE_AUTH_CONFIG } from '../config/google-auth';
 
 interface GoogleUser {
@@ -165,18 +166,18 @@ export const GoogleAuth: React.FC<GoogleAuthProps> = ({ onSignIn, onSignOut, onD
     return (
       <div className="flex items-center justify-center p-4">
         <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-blue-600"></div>
-        <span className="ml-2 text-gray-600">Loading...</span>
+        <span className="ml-2 text-gray-600 dark:text-gray-400">Loading...</span>
       </div>
     );
   }
 
   if (error) {
     return (
-      <div className="p-4 bg-red-50 rounded-lg border border-red-200">
-        <p className="text-sm text-red-600">{error}</p>
+      <div className="p-4 bg-red-50 dark:bg-red-900/20 rounded-lg border border-red-200 dark:border-red-800">
+        <p className="text-sm text-red-600 dark:text-red-400">{error}</p>
         <button
           onClick={() => window.location.reload()}
-          className="mt-2 text-sm text-red-700 underline hover:no-underline"
+          className="mt-2 text-sm text-red-700 dark:text-red-400 underline hover:no-underline"
         >
           Retry
         </button>
@@ -189,30 +190,30 @@ export const GoogleAuth: React.FC<GoogleAuthProps> = ({ onSignIn, onSignOut, onD
       <div className="relative">
         <button
           onClick={() => setShowDropdown(!showDropdown)}
-          className="flex items-center space-x-2 p-2 rounded-lg hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-300"
+          className="flex items-center space-x-2 p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-gray-300"
         >
           <img
             src={user.picture}
             alt={user.name}
             className="w-8 h-8 rounded-full"
           />
-          <span className="font-medium text-gray-900">{user.name}</span>
-          <ChevronDown className="w-4 h-4 text-gray-500" />
+          <span className="font-medium text-gray-900 dark:text-gray-50">{user.name}</span>
+          <ChevronDown className="w-4 h-4 text-gray-500 dark:text-gray-400" />
         </button>
-        
+
         {showDropdown && (
-          <div className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg border border-gray-200 z-50">
+          <div className={cardClass({ className: 'absolute right-0 mt-2 w-48 z-50 !p-0 overflow-hidden' })}>
             <div className="py-1">
-              <div className="px-4 py-2 border-b border-gray-100">
-                <p className="text-sm font-medium text-gray-900">{user.name}</p>
-                <p className="text-xs text-gray-600">{user.email}</p>
+              <div className="px-4 py-2 border-b border-gray-100 dark:border-gray-800">
+                <p className="text-sm font-medium text-gray-900 dark:text-gray-50">{user.name}</p>
+                <p className="text-xs text-gray-600 dark:text-gray-400">{user.email}</p>
               </div>
               <button
                 onClick={() => {
                   handleSignOut();
                   setShowDropdown(false);
                 }}
-                className="w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-50 focus:outline-none"
+                className="w-full text-left px-4 py-2 text-sm text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-800 focus:outline-none"
               >
                 Sign Out
               </button>
@@ -223,7 +224,7 @@ export const GoogleAuth: React.FC<GoogleAuthProps> = ({ onSignIn, onSignOut, onD
                     setShowDropdown(false);
                   }
                 }}
-                className="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 focus:outline-none border-t border-gray-100"
+                className="w-full text-left px-4 py-2 text-sm text-[var(--of-fg-danger)] hover:bg-[var(--of-bg-danger-tint)] focus:outline-none border-t border-gray-100 dark:border-gray-800"
               >
                 Delete Account
               </button>

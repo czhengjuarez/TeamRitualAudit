@@ -16,6 +16,7 @@ interface Team {
   lastAudit?: string;
   lastEdit?: string;
   data: any; // AuditFormData
+  history?: Array<{ quarter: number; year: number; date: string; data: any }>;
   userId?: string;
 }
 
