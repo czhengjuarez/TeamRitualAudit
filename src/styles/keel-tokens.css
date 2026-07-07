@@ -121,3 +121,8 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
 }
+
+/* Keel typography convention (colors_and_type.css): headings use the display typeface */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--of-font-display);
+}
