@@ -940,7 +940,7 @@ function App() {
             </p>
           </div>
           <div className="overflow-x-auto">
-            <table className="w-full border-collapse bg-white dark:bg-[var(--of-bg-elevated)] rounded-lg overflow-hidden shadow-sm">
+            <table className="w-full border-collapse bg-white dark:bg-[var(--of-bg-elevated)] overflow-hidden shadow-sm">
               <thead>
                 <tr>
                   <th rowSpan={2} className="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider bg-gray-50 dark:bg-[var(--of-bg-recessed)] border-r border-gray-200 dark:border-[var(--of-border-line)]">Team</th>

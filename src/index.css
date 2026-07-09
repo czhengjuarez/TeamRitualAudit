@@ -2,6 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Square off Keel cards; buttons (.of-btn) and badges/pills (.of-badge) keep their rounding */
+.of-card {
+  border-radius: 0;
+}
+
 /* Enhanced component styles matching Figma Enterprise Analytics */
 @layer components {
   /* Primary button with enhanced styling */
