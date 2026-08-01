@@ -34,9 +34,39 @@ To see a team's trend over time, don't create a new team each quarter — click 
 ## Architecture
 
 - **Client-Side**: React SPA with automatic data persistence
-- **API**: RESTful endpoints (`/api/user-data`) with CORS support
+- **API**: RESTful endpoints (`/api/user-data`), same-origin only
 - **Storage**: One JSON file per user in R2 bucket
-- **Authentication**: Google OAuth with JWT token parsing
+- **Authentication**: Google Sign-In, verified server-side (see below)
+
+### Authentication
+
+`src/auth/` is a self-contained, app-agnostic auth module — no imports from the
+rest of this app — so the same implementation can be shared across the suite
+(Ritual Builder ports it to TypeScript). Identity is keyed on the Google `sub`
+claim in every app, which is what makes a future merge a join rather than a
+migration.
+
+The flow:
+
+1. Google Identity Services returns an ID token to the browser.
+2. The browser POSTs it to `/api/auth/session`. It does **not** decode it — the
+   browser never decides who the user is.
+3. The Worker verifies the RS256 signature against Google's published JWKS
+   (WebCrypto), pins the algorithm, and checks `iss` / `aud` / `exp`.
+4. On success the Worker issues its own HMAC-signed, HttpOnly, `SameSite=Lax`
+   session cookie, good for 7 days.
+5. Every `/api/user-data` request derives the user id from that verified
+   session. A `userId` in the query string or body is ignored.
+
+Endpoints: `POST /api/auth/session` (sign in) · `GET /api/auth/me` (restore
+session) · `DELETE /api/auth/session` (sign out).
+
+Run the crypto tests — valid tokens, tampered payloads, `alg: none`, algorithm
+confusion, expiry, wrong audience, key rotation, forged sessions:
+
+```bash
+npm run test:auth
+```
 
 ## Development
 
@@ -60,9 +90,24 @@ wrangler deploy
    - Create Google Cloud Project
    - Configure OAuth 2.0 credentials
    - Copy `src/config/google-auth.example.ts` to `src/config/google-auth.ts`
-   - Add your client ID and secret
+   - Add your client ID. **No client secret** — this file is bundled into the
+     browser, and Google Sign-In does not need one.
 
-2. **Cloudflare Setup**:
+2. **Worker secrets** (required — sign-in fails closed without them):
+
+   ```bash
+   # Local: copy .dev.vars.example to .dev.vars and fill both values
+   cp .dev.vars.example .dev.vars
+
+   # Production
+   npx wrangler secret put GOOGLE_CLIENT_ID   # same client ID the browser uses
+   npx wrangler secret put SESSION_SECRET     # openssl rand -base64 48
+   ```
+
+   `GOOGLE_CLIENT_ID` lets the Worker reject tokens minted for a different app.
+   `SESSION_SECRET` signs session cookies; rotating it signs everyone out.
+
+3. **Cloudflare Setup**:
    - Create R2 bucket: `wrangler r2 bucket create team-ritual-audit-data`
    - Deploy: `wrangler deploy`
 

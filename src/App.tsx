@@ -287,7 +287,7 @@ function App() {
     setCurrentUser(user)
     try {
       // Load user's data from R2 storage
-      const userData = await apiService.getUserData(user.id)
+      const userData = await apiService.getUserData()
       setTeams((userData.teams as Team[]).map(withHistory))
       setCustomWeights(userData.customWeights)
       setConfirmedWeights(userData.customWeights)
@@ -310,7 +310,7 @@ function App() {
 
   const handleDeleteAccount = async (userId: string) => {
     try {
-      await apiService.deleteUserData(userId)
+      await apiService.deleteUserData()
       // Also clear localStorage
       localStorage.removeItem(`teams_${userId}`)
       setCurrentUser(null)

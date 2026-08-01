@@ -28,14 +28,19 @@ class ApiService {
     this.baseUrl = window.location.origin;
   }
 
-  async getUserData(userId: string): Promise<UserData> {
+  // The server identifies the user from its session cookie, so none of these
+  // take a userId — passing one would be decorative at best and misleading at
+  // worst. Callers still hold the id for local cache keys.
+  async getUserData(): Promise<UserData> {
     try {
-      const response = await fetch(`${this.baseUrl}/api/user-data?userId=${encodeURIComponent(userId)}`);
-      
+      const response = await fetch(`${this.baseUrl}/api/user-data`, {
+        credentials: 'include',
+      });
+
       if (!response.ok) {
         throw new Error(`Failed to fetch user data: ${response.statusText}`);
       }
-      
+
       return await response.json();
     } catch (error) {
       console.error('Error fetching user data:', error);
@@ -50,13 +55,14 @@ class ApiService {
         headers: {
           'Content-Type': 'application/json',
         },
+        credentials: 'include',
         body: JSON.stringify(userData),
       });
-      
+
       if (!response.ok) {
         throw new Error(`Failed to save user data: ${response.statusText}`);
       }
-      
+
       const result = await response.json();
       if (!result.success) {
         throw new Error('Save operation failed');
@@ -67,16 +73,17 @@ class ApiService {
     }
   }
 
-  async deleteUserData(userId: string): Promise<void> {
+  async deleteUserData(): Promise<void> {
     try {
-      const response = await fetch(`${this.baseUrl}/api/user-data?userId=${encodeURIComponent(userId)}`, {
+      const response = await fetch(`${this.baseUrl}/api/user-data`, {
         method: 'DELETE',
+        credentials: 'include',
       });
-      
+
       if (!response.ok) {
         throw new Error(`Failed to delete user data: ${response.statusText}`);
       }
-      
+
       const result = await response.json();
       if (!result.success) {
         throw new Error('Delete operation failed');

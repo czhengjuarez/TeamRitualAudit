@@ -13,7 +13,7 @@ interface GoogleUser {
 interface GoogleAuthProps {
   onSignIn: (user: GoogleUser) => void;
   onSignOut: () => void;
-  onDeleteAccount?: (userId: string) => void;
+  onDeleteAccount?: (userId: string) => void | Promise<void>;
 }
 
 declare global {
@@ -31,7 +31,28 @@ export const GoogleAuth: React.FC<GoogleAuthProps> = ({ onSignIn, onSignOut, onD
   const buttonRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    loadGoogleIdentityServices();
+    // A session cookie outlives the Google credential, so check for an existing
+    // one before asking the user to sign in again.
+    const restoreSession = async () => {
+      try {
+        const response = await fetch('/api/auth/me', { credentials: 'include' });
+        if (response.ok) {
+          const { user: existing } = await response.json();
+          setUser(existing);
+          onSignIn(existing);
+          setIsLoading(false);
+          return true;
+        }
+      } catch {
+        // Offline or API unavailable — fall through to the sign-in button.
+      }
+      return false;
+    };
+
+    restoreSession().then((restored) => {
+      if (!restored) loadGoogleIdentityServices();
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const loadGoogleIdentityServices = () => {
@@ -98,42 +119,51 @@ export const GoogleAuth: React.FC<GoogleAuthProps> = ({ onSignIn, onSignOut, onD
     }
   };
 
-  const handleCredentialResponse = (response: any) => {
+  const handleCredentialResponse = async (response: any) => {
     try {
-      // Decode JWT token to get user info
-      const base64Url = response.credential.split('.')[1];
-      const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
-      const jsonPayload = decodeURIComponent(
-        atob(base64)
-          .split('')
-          .map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
-          .join('')
-      );
-      
-      const payload = JSON.parse(jsonPayload);
-      
-      const userData: GoogleUser = {
-        id: payload.sub,
-        name: payload.name,
-        email: payload.email,
-        picture: payload.picture,
-      };
+      // Hand the raw credential to the Worker, which verifies its signature
+      // against Google's keys and issues a session cookie. The browser never
+      // decides who the user is — decoding the JWT here would be cosmetic.
+      const result = await fetch('/api/auth/session', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ credential: response.credential }),
+      });
 
+      if (!result.ok) {
+        throw new Error(`Sign-in rejected (${result.status})`);
+      }
+
+      const { user: userData } = await result.json();
       setUser(userData);
       onSignIn(userData);
       setError(null);
     } catch (err) {
-      console.error('Error parsing Google credential:', err);
+      console.error('Error establishing session:', err);
       setError('Failed to process Google sign-in');
     }
   };
 
-  const handleSignOut = () => {
+  const handleSignOut = async () => {
     if (window.google?.accounts?.id) {
       window.google.accounts.id.disableAutoSelect();
     }
+    // Clear the server session too, or the next page load restores it.
+    try {
+      await fetch('/api/auth/session', { method: 'DELETE', credentials: 'include' });
+    } catch (err) {
+      console.error('Error clearing session:', err);
+    }
     setUser(null);
     setShowDropdown(false);
+
+    // Google Identity Services may not have been loaded if the session was
+    // restored from a cookie on mount.
+    if (!window.google?.accounts?.id) {
+      loadGoogleIdentityServices();
+    }
+
     // Re-render the Google sign-in button after sign out
     setTimeout(() => {
       if (buttonRef.current && window.google?.accounts?.id) {
@@ -155,10 +185,12 @@ export const GoogleAuth: React.FC<GoogleAuthProps> = ({ onSignIn, onSignOut, onD
     onSignOut();
   };
 
-  const handleDeleteAccount = () => {
+  const handleDeleteAccount = async () => {
     if (user && onDeleteAccount) {
-      onDeleteAccount(user.id);
-      handleSignOut();
+      // Must complete before signing out — the delete is authorized by the
+      // session cookie that handleSignOut clears.
+      await onDeleteAccount(user.id);
+      await handleSignOut();
     }
   };
 

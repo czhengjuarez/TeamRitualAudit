@@ -1,0 +1,12 @@
+# Worker-side auth configuration.
+# Copy to `.dev.vars` (gitignored) for local development.
+# For production set both with: npx wrangler secret put <NAME>
+
+# The same Google OAuth client ID the browser uses. The Worker needs it to
+# validate the `aud` claim — i.e. to reject tokens minted for a different app.
+GOOGLE_CLIENT_ID=YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com
+
+# Signing key for session cookies. Any long random string; rotating it signs
+# everyone out. Generate one with:
+#   openssl rand -base64 48
+SESSION_SECRET=replace-me-with-a-long-random-string
